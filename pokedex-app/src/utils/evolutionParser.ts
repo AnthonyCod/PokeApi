@@ -7,15 +7,16 @@ function extractIdFromUrl(url: string): number {
 
 export function flattenChain(chain: ChainLink): FlatEvolution[] {
   const result: FlatEvolution[] = [];
-  let current: ChainLink | undefined = chain;
 
-  while (current) {
+  const traverse = (node: ChainLink) => {
     result.push({
-      name: current.species.name,
-      id: extractIdFromUrl(current.species.url),
+      name: node.species.name,
+      id: extractIdFromUrl(node.species.url),
     });
-    current = current.evolves_to.length > 0 ? current.evolves_to[0] : undefined;
-  }
+    node.evolves_to.forEach(traverse);
+  };
+
+  traverse(chain);
 
   return result;
 }

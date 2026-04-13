@@ -36,7 +36,7 @@ export interface PokemonAbility { // Habilidades especiales, fuego o agua, etc
   slot: number;
 }
 
-export interface PokemonDetail { // detalles pokemon
+export interface PokemonDetail { // detalles pokemon - carta general
   id: number;
   name: string;
   height: number;
@@ -72,7 +72,7 @@ export interface EvolutionChainResponse { // recorrer el arbol
   chain: ChainLink;
 }
 
-export interface FlatEvolution { // parseo final del arbol
+export interface FlatEvolution { // parseo final del arbol a una lista simple
   name: string;
   id: number;
 }

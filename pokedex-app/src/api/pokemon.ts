@@ -34,7 +34,7 @@ export const getPokemonSpecies = async (
   return data;
 };
 
-export const getEvolutionChain = async (
+export const getEvolutionChain = async ( // llama url de evolucion
   url: string
 ): Promise<EvolutionChainResponse> => {
   const { data } = await axios.get<EvolutionChainResponse>(url);
